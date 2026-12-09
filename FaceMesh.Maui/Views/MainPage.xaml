@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FaceMesh.Maui.ViewModels"
+             xmlns:local="clr-namespace:FaceMesh.Maui"
+             x:Class="FaceMesh.Maui.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="FaceMesh sample">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="FaceMesh sample" Style="{StaticResource Headline}" />
+            <Label Text="Choose a photo or start a camera to see face landmarks." />
+            <Button Text="Choose photo" Command="{Binding PickPhotoCommand}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding WebcamSupported}">
+                <Picker Title="Select webcam"
+                        ItemsSource="{Binding Webcams}" ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedWebcam}" IsEnabled="{Binding CanSelectWebcam}" />
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding RefreshWebcamsCommand}" />
+            </Grid>
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Start webcam" Command="{Binding StartWebcamCommand}" IsVisible="{Binding WebcamSupported}" />
+                <Button Text="Stop webcam" Command="{Binding StopWebcamCommand}" IsVisible="{Binding WebcamSupported}" />
+            </HorizontalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding Status}" />
+            <Grid HeightRequest="500">
+                <Grid IsVisible="{Binding IsWebcamRunning}">
+                    <local:CameraPreview />
+                    <GraphicsView x:Name="LandmarkOverlay" InputTransparent="True" />
+                </Grid>
+                <Image Source="{Binding Preview}" Aspect="AspectFit" IsVisible="{Binding ShowImagePreview}"
+                       SemanticProperties.Description="Photo or webcam preview with detected landmarks" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
