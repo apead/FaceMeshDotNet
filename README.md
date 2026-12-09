@@ -50,10 +50,11 @@ overlay are mirrored like a selfie. Apple previews are not mirrored.
 
 Install the .NET 10 SDK and the appropriate MAUI workload (`dotnet workload install maui`), along with
 the platform prerequisites from the [.NET MAUI setup guide](https://learn.microsoft.com/dotnet/maui/get-started/installation).
-From this directory, for example on Windows:
+Open `FaceMeshDotNet.sln` in Visual Studio, or build and run from this directory. For example, on Windows:
 
 ```powershell
-dotnet build .\FaceMesh.Maui\FaceMesh.Maui.csproj -f net10.0-windows10.0.19041.0
+dotnet restore .\FaceMeshDotNet.sln
+dotnet build .\FaceMeshDotNet.sln
 dotnet run --project .\FaceMesh.Maui\FaceMesh.Maui.csproj -f net10.0-windows10.0.19041.0
 ```
 
